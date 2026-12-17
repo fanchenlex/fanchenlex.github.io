@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><meta><title>LIBERO-Mem | arxiv v4 2026.12.07 | Paper Reading - Zhuo&#039;s Blog</title><link rel="manifest" href="/manifest.json"><meta name="application-name" content="Zhuo&#039;s Blog"><meta name="msapplication-TileImage" content="/img/logo.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Zhuo&#039;s Blog"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="description" content="Rethinking Progression of Memory State in Robotic Manipulation: An Object-Centric Perspective 碗已经放回盘子，夹爪也松开了。该再拿一次，还是就此停手？如果指令是“拿起再放回，共做三次”，第一次和第三次放回后的画面几乎一样。LIBERO-Mem 用 10 个任务追问：机器人能否记住哪个物体经历过什么，并在下"><meta property="og:type" content="blog"><meta property="og:title" content="LIBERO-Mem | arxiv v4 2026.12.07 | Paper Reading"><meta property="og:url" content="https://fanchenlex.github.io/reandings/LIBERO-Mem/"><meta property="og:site_name" content="Zhuo&#039;s Blog"><meta property="og:description" content="Rethinking Progression of Memory State in Robotic Manipulation: An Object-Centric Perspective 碗已经放回盘子，夹爪也松开了。该再拿一次，还是就此停手？如果指令是“拿起再放回，共做三次”，第一次和第三次放回后的画面几乎一样。LIBERO-Mem 用 10 个任务追问：机器人能否记住哪个物体经历过什么，并在下"><meta property="og:locale" content="en_US"><meta property="og:image" content="https://fanchenlex.github.io/img/LIBERO-Mem.png"><meta property="article:published_time" content="2026-12-17T00:42:43.000Z"><meta property="article:modified_time" content="2026-12-17T00:42:43.000Z"><meta property="article:author" content="Wenzhuo Li"><meta property="article:tag" content="paper reading"><meta property="twitter:card" content="summary"><meta property="twitter:image:src" content="https://fanchenlex.github.io/img/LIBERO-Mem.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://fanchenlex.github.io/reandings/LIBERO-Mem/"},"headline":"LIBERO-Mem | arxiv v4 2026.12.07 | Paper Reading","image":["https://fanchenlex.github.io/img/LIBERO-Mem.png"],"datePublished":"2026-12-17T00:42:43.000Z","dateModified":"2026-12-17T00:42:43.000Z","author":{"@type":"Person","name":"Wenzhuo Li"},"publisher":{"@type":"Organization","name":"Zhuo's Blog","logo":{"@type":"ImageObject","url":"https://fanchenlex.github.io/img/logo.png"}},"description":"Rethinking Progression of Memory State in Robotic Manipulation: An Object-Centric Perspective 碗已经放回盘子，夹爪也松开了。该再拿一次，还是就此停手？如果指令是“拿起再放回，共做三次”，第一次和第三次放回后的画面几乎一样。LIBERO-Mem 用 10 个任务追问：机器人能否记住哪个物体经历过什么，并在下"}</script><link rel="canonical" href="https://fanchenlex.github.io/reandings/LIBERO-Mem/"><link rel="icon" href="/img/logo.png"><link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css"><link data-pjax rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.7.0/styles/atom-one-light.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;600&amp;family=Source+Code+Pro"><link data-pjax rel="stylesheet" href="/css/default.css"><style>body>.footer,body>.navbar,body>.section{opacity:0}</style><!--!--><!--!--><!--!--><script src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" defer></script><!--!--><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cookieconsent@3.1.1/build/cookieconsent.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery@1.10.0/dist/css/lightgallery.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/justifiedGallery@3.8.1/dist/css/justifiedGallery.min.css"><!--!--><!--!--><!--!--><!--!--><style>.pace{-webkit-pointer-events:none;pointer-events:none;-webkit-user-select:none;-moz-user-select:none;user-select:none}.pace-inactive{display:none}.pace .pace-progress{background:#3273dc;position:fixed;z-index:2000;top:0;right:100%;width:100%;height:2px}</style><script src="https://cdn.jsdelivr.net/npm/pace-js@1.2.4/pace.min.js"></script><!--!--><!--!--><!-- hexo injector head_end start --><script>
+  (function () {
+      function switchTab() {
+          if (!location.hash) {
+            return;
+          }
+
+          const id = '#' + CSS.escape(location.hash.substring(1));
+          const $tabMenu = document.querySelector(`.tabs a[href="${id}"]`);
+          if (!$tabMenu) {
+            return;
+          }
+
+          const $tabMenuContainer = $tabMenu.parentElement.parentElement;
+          Array.from($tabMenuContainer.children).forEach($menu => $menu.classList.remove('is-active'));
+          Array.from($tabMenuContainer.querySelectorAll('a'))
+              .map($menu => document.getElementById($menu.getAttribute("href").substring(1)))
+              .forEach($content => $content.classList.add('is-hidden'));
+
+          if ($tabMenu) {
+              $tabMenu.parentElement.classList.add('is-active');
+          }
+          const $activeTab = document.querySelector(id);
+          if ($activeTab) {
+              $activeTab.classList.remove('is-hidden');
+          }
+      }
+      switchTab();
+      window.addEventListener('hashchange', switchTab, false);
+  })();
+  </script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Zhuo's Blog" type="application/atom+xml">
+</head><body class="is-3-column"><canvas id="universe"></canvas><nav class="navbar navbar-main"><div class="container navbar-container"><div class="navbar-brand justify-content-center"><a class="navbar-item navbar-logo" href="/"><img src="/img/logo.png" alt="Zhuo&#039;s Blog" height="28"></a></div><div class="navbar-menu"><div class="navbar-start"><a class="navbar-item" href="/">Home</a><a class="navbar-item" href="/categories/blogs">Blogs</a><a class="navbar-item" href="/categories/publications">Publications</a><a class="navbar-item" href="/categories/projects">Projects</a><a class="navbar-item" href="/categories/courses">Courses</a><a class="navbar-item" href="/gallery">Gallery</a><a class="navbar-item" href="/categories/readings">Readings</a><a class="navbar-item" href="/categories/diary">Diary</a><a class="navbar-item" href="/archives">archives</a><a class="navbar-item" href="/categories">Categories</a><a class="navbar-item" href="/tags">Tags</a></div><div class="navbar-end"><a class="navbar-item" target="_blank" rel="noopener" title="GitHub" href="https://github.com/fanchenlex"><i class="fab fa-github"></i></a><a class="navbar-item night" id="night-nav" title="Night Mode" href="javascript:;"><i class="fas fa-moon" id="night-icon"></i></a><a class="navbar-item search" title="Search" href="javascript:;"><i class="fas fa-search"></i></a></div></div></div></nav><section class="section"><div class="container"><div class="columns"><div class="column order-2 column-main is-8-tablet is-8-desktop is-6-widescreen"><div class="card"><div class="card-image"><span class="image is-7by3"><img class="fill" src="/img/LIBERO-Mem.png" alt="LIBERO-Mem | arxiv v4 2026.12.07 | Paper Reading"></span></div><article class="card-content article" role="article"><h1 class="title is-3 is-size-4-mobile">LIBERO-Mem | arxiv v4 2026.12.07 | Paper Reading</h1><div class="article-meta is-size-7 is-uppercase level is-mobile mt-2"><div class="level-left"><span class="level-item">Posted&nbsp;<time dateTime="2026-12-17T00:42:43.000Z" title="2026/12/17 08:42:43">2026-12-17</time></span><span class="level-item">Updated&nbsp;<time dateTime="2026-12-17T00:42:43.000Z" title="2026/12/17 08:42:43">2026-12-17</time></span><span class="level-item"><a class="link-muted" href="/categories/readings/">readings</a></span><span class="level-item">20 minutes read (About 3026 words)</span><span class="level-item" id="busuanzi_container_page_pv"><span id="busuanzi_value_page_pv">0</span>&nbsp;visits</span></div></div><div class="content"><p>Rethinking Progression of Memory State in Robotic Manipulation: An Object-Centric Perspective</p>
+<h3 id="碗已经放回盘子，夹爪也松开了。该再拿一次，还是就此停手？如果指令是“拿起再放回，共做三次”，第一次和第三次放回后的画面几乎一样。LIBERO-Mem-用-10-个任务追问：机器人能否记住哪个物体经历过什么，并在下一步用对这段历史？">碗已经放回盘子，夹爪也松开了。该再拿一次，还是就此停手？如果指令是“拿起再放回，共做三次”，第一次和第三次放回后的画面几乎一样。LIBERO-Mem 用 10 个任务追问：机器人能否记住哪个物体经历过什么，并在下一步用对这段历史？</h3>
+<span id="more"></span>
+<table>
+<thead>
+<tr>
+<th>工作类型(首次/改进)</th>
+<th>技术路线</th>
+<th>创新点</th>
+<th>日期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提出操作记忆基准与对象级策略</td>
+<td>Slot Attention + 逐槽状态空间模型 + 动作解码器</td>
+<td>用有序子目标评估进度，分别检验跨帧身份对应和未来槽预测对控制的影响</td>
+<td>2026-12-07</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-What？">1.What？</h2>
+<p>LIBERO-Mem 把需要记忆的操作拆成四类。与它一起提出的 <strong>Embodied-SlotSSM</strong> 则给出了一种解法：把画面分成 16 个视觉槽，让每个槽沿时间维护自己的状态。以碗为例，模型要把“刚刚被拿起”和“已经放回两次”都记在这只碗的历史里。换成两只外观相同的碗，还得分清这段历史属于谁。</p>
+<p><img src="/img/LIBERO-Mem-tasks.png" alt="原文图 1：从左到右分别示意运动阶段、操作次数、对象关系和遮挡。"></p>
+<p>图 1 用简化场景说明四类问题。实际评测的物体、次数和目标以论文表 2 为准：</p>
+<table>
+<thead>
+<tr>
+<th>记忆维度</th>
+<th>任务</th>
+<th>决策时还缺哪条信息？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对象运动 OM</td>
+<td>T1、T2：将碗或瓶子拿起再放回一次</td>
+<td>物体还在起点，还是已经完成了一次往返？</td>
+</tr>
+<tr>
+<td>对象序列 OS</td>
+<td>T3、T4：碗或瓶子拿放三次；T5、T6：碗拿放五次或七次</td>
+<td>已经完成了几次有效拿放？</td>
+</tr>
+<tr>
+<td>对象关系 OR</td>
+<td>T7、T8：借助空盘交换两只碗，或轮换三只碗的位置</td>
+<td>每只碗来自哪个盘子，哪一步转移已经完成？</td>
+</tr>
+<tr>
+<td>对象遮挡 OO</td>
+<td>T9、T10：把奶油奶酪放入最近的篮子，再把装有奶酪的篮子或空篮子移到中央</td>
+<td>刚才放进的是哪一个篮子？</td>
+</tr>
+</tbody>
+</table>
+<p>四类能力有重叠。计数之前，机器人得先认出一次完整的拿放。每项任务有 <strong>120 条人工示范，100 条用于训练、20 条用于验证</strong>。除了 RGB 和深度，数据还提供实例掩码、对象框、身份和逐对象的子目标进度，可以沿轨迹追查错误从哪一步开始。</p>
+<h2 id="2-Why？">2.Why？</h2>
+<p>如果评测器只在最后看一眼盘子，机器人什么都不做，碗也在正确的位置。如果每帧都检查一次“碗在盘子上”，碗连续静止 20 帧，又会被重复计数。<strong>评测器也得记住上一次放回之后，碗有没有再次离开盘子。</strong></p>
+<p>作者用有序子目标描述一次有效操作，用分支描述多条合法路径。T7 可以先拿任意一只碗，但选定起手顺序后，余下步骤必须沿同一条路径完成。由此得到两个互补的指标：</p>
+<ul>
+<li><strong>子目标完成率</strong>看一条合法路径上按顺序完成了多少步。做了五次就停下，仍然能获得部分分数。</li>
+<li><strong>终局成功率</strong>还要求在评测结束时保持目标状态。第七次刚放好又把碗拿起来，先前的进度还在，终局却判失败。</li>
+</ul>
+<p>这个区别在 T6 上尤其明显。即便模拟器在线提供真实子目标，策略的子目标完成率也只有 <strong>63.6%</strong>，终局成功率为 <strong>20.0%</strong>。只看前一个数，很难判断模型究竟是做不够，还是做完了却停不住。</p>
+<h2 id="3-How？">3.How？</h2>
+<h3 id="3-1-碗被拿走，跟着碗的槽还在原地">3.1 碗被拿走，跟着碗的槽还在原地</h3>
+<p>Slot Attention 把图像特征分给 16 个槽。首帧初始化后，下一帧从上一帧细化后的槽开始更新。训练时再用时间对比损失，鼓励相近时刻的对应槽保留一致的表征。这个设计给了模型跟踪物体的机会，却不能保证槽号始终对应同一个物体。</p>
+<p><img src="/img/LIBERO-Mem-tracking.png" alt="原文图 A.6：从上到下是第 45、85、125 帧，绿色为槽 4，粉色为槽 12，蓝色为槽 11。"></p>
+<p>沿着图 A.6 的第二列往下看。第 85 帧，绿色的槽 4 锁定碗，槽 12 对应盘子，槽 11 对应机械臂。到第 125 帧，碗已经随夹爪抬起，<strong>槽 4 却和槽 12 一起留在了空盘附近，仍给出 0.99 的物体存在概率</strong>。如果每帧都重新给槽匹配标签，就看不出原本记录碗的那条通道从这里开始跟错了对象。</p>
+<h3 id="3-2-16-个槽为什么对应-32-个视觉-token？">3.2 16 个槽为什么对应 32 个视觉 token？</h3>
+<p><img src="/img/LIBERO-Mem.png" alt="原文图 2：视觉槽经过逐槽动态建模，再与当前图像结合，送入动作解码器。"></p>
+<p>每个槽都有一条状态空间模型（SSM）记忆通道。当前输入决定怎样更新上一时刻的隐藏状态。训练时，作者让这个状态还原过去的槽表征，并预测接下来几帧的槽表征。默认配置以当前帧为锚点，监督 <strong>25 个过去目标和 6 个未来目标</strong>。未来帧只用来构造训练标签，部署时模型只能看到当前和过去的观察。</p>
+<p>Slot Fusion 融合当前槽、预测的下一时刻槽以及对应的子目标信息，得到 <strong>16 个动态 token</strong>。Relation Encoder 再让它们与当前图像特征做交叉注意力，产生 <strong>16 个关系 token</strong>。动作解码器读取这两组 token 和任务指令。表里的 32 指动作端读取的视觉 token 数，跨帧跟踪的仍是 16 个槽。</p>
+<h3 id="3-3-动作出错，能不能反过来教槽跟紧那只碗？">3.3 动作出错，能不能反过来教槽跟紧那只碗？</h3>
+<p>作者先用对象标注训练视觉槽，再冻结视觉槽，训练时间动态模型。最后冻结前两个阶段的表征，训练 Slot Fusion 和带 LoRA 的动作解码器。因此，<strong>第三阶段的动作损失不会直接修正前端的跟踪错误</strong>。控制器能学怎样使用已有表征，但碗被抬起时槽该往哪里移动，主要由前两阶段决定。</p>
+<h2 id="4-Takeaways">4.Takeaways:</h2>
+<h3 id="4-1-提供多少进度信息，策略才能做完？">4.1 提供多少进度信息，策略才能做完？</h3>
+<p>v4 附录表 A.3 使用每项任务 20 个已见的示范初始状态，共 200 个回合。三种策略都有视觉槽和时间动态模块，区别在于子目标从哪里来。</p>
+<table>
+<thead>
+<tr>
+<th>子目标来源</th>
+<th>策略得到的进度信息</th>
+<th style="text-align:right">平均子目标完成率</th>
+<th style="text-align:right">平均终局成功率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无子目标</td>
+<td>只给 RGB 历史与总指令，动态模块接收固定的中性表示</td>
+<td style="text-align:right">7.9%</td>
+<td style="text-align:right">0.5%</td>
+</tr>
+<tr>
+<td>学习子目标</td>
+<td>两层 MLP 直接从当前帧的视觉槽预测逐槽子目标</td>
+<td style="text-align:right">24.7%</td>
+<td style="text-align:right">18.0%</td>
+</tr>
+<tr>
+<td>Oracle 子目标</td>
+<td>模拟器在线提供绑定到对象的真实子目标</td>
+<td style="text-align:right"><strong>36.6%</strong></td>
+<td style="text-align:right"><strong>25.0%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>学习子目标的策略在 T10 移动空篮子时有 <strong>95%</strong> 的终局成功率，在 T6 七次拿放和 T7 双碗交换上却都是 <strong>0%</strong>。篮子到了桌子中央，画面里就有清楚的完成标志。碗回到盘子上，单看这一帧却很难知道它往返了几次。三个版本在动作阶段的训练经历也有差异，不能把全部分差都归给子目标来源。</p>
+<p>上一篇 <a href="/reandings/RMR-VLA/">RMR-VLA</a> 报告的 <strong>90.08%</strong> 是任务成功率。这里主表的 <strong>36.6%</strong> 是子目标完成率，评测初始化和回合数量也不同，直接相减没有可解释的含义。</p>
+<h3 id="4-2-保留单帧信息，只打乱跨帧对应关系">4.2 保留单帧信息，只打乱跨帧对应关系</h3>
+<p>作者在同一个 Oracle 检查点上，每帧将 16 组视觉槽及其绑定的子目标一起随机重排，送入 SlotSSM，出来后再做逆置换。动作融合时，单帧特征和子目标仍按原顺序排列。被打乱的是每条记忆通道连续收到的对象：上一帧写的是碗，下一帧写进来的却成了盘子。</p>
+<table>
+<thead>
+<tr>
+<th>附录表 A.5</th>
+<th style="text-align:right">通道切换率</th>
+<th style="text-align:right">子目标完成率</th>
+<th style="text-align:right">终局成功率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>保持原有对应</td>
+<td style="text-align:right">4.00%</td>
+<td style="text-align:right">36.6%</td>
+<td style="text-align:right">25.0%</td>
+</tr>
+<tr>
+<td>每帧随机重排</td>
+<td style="text-align:right">93.66%</td>
+<td style="text-align:right">0.0%</td>
+<td style="text-align:right">0.0%</td>
+</tr>
+</tbody>
+</table>
+<p>即使保留真实子目标，策略也无法靠眼前的信息完成任务。这个干预说明训练好的策略依赖稳定的跨帧对应。它同时扰动了全部通道，还不能告诉我们哪一个槽在计数，哪一个槽保存着物体身份。</p>
+<h3 id="4-3-把-6-个过去目标换成未来目标">4.3 把 6 个过去目标换成未来目标</h3>
+<p>附录图 A.4 的两组配置都使用 32 帧观察历史，每个锚点都监督 31 个非当前槽表征。作者把其中 6 个目标从过去移到未来，比较已保存的预训练检查点。</p>
+<table>
+<thead>
+<tr>
+<th>时间预训练目标</th>
+<th style="text-align:right">学习子目标：终局成功率</th>
+<th style="text-align:right">Oracle：终局成功率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>重建 31 个过去目标</td>
+<td style="text-align:right">5.5%</td>
+<td style="text-align:right">6.0%</td>
+</tr>
+<tr>
+<td>重建 25 个过去目标，预测 6 个未来目标</td>
+<td style="text-align:right"><strong>18.0%</strong></td>
+<td style="text-align:right"><strong>25.0%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>这是我最关心的一组对照。碗在同一高度向上和向下运动，画面可以很像，接下来的位置却不同。预测接下来的槽表征，给了模型保留运动方向和操作阶段的理由。不过，这里预测的是对象槽的短期变化，实验没有单独检验用<strong>实际执行的动作段</strong>预测延迟后果的作用。</p>
+<h3 id="4-4-对我当前-π₀-₅＋持续记忆＋JEPA-工作的启发">4.4 对我当前 π₀.₅＋持续记忆＋JEPA 工作的启发</h3>
+<p>我会保留现有的 8 个证据 token，先检验记忆写对了什么。对象槽要承担定位和跟踪，证据槽要保留影响后续选择的事实。仅凭这篇论文的槽数，无法决定后者需要多大容量。</p>
+<p>以 T9 为例，固定“移动装有奶酪的篮子”这条指令，改变前半段奶酪放入的篮子，让决策时两边的可见线索尽量一致。只在第一步放置成功的回合中，统计第二步选对篮子的比例。<strong>如果交换早期历史后，机械臂也随之伸向另一个正确的篮子，才能说明那次写入影响了后续选择。</strong> 直接拿 T9 和 T10 做对照会同时改变指令，无法分离历史的作用。</p>
+<h3 id="局限性-未来工作：">局限性&amp;未来工作：</h3>
+<ul>
+<li><strong>跟踪错误和动作错误会相互放大。</strong> 可以回放同一条观察序列，只扰动目标碗或无关盘子的通道，观察策略第一次在哪个时刻改变动作，再用闭环评测检验后果。</li>
+<li><strong>进度估计缺少历史。</strong> 把当前帧的子目标预测头换成能维护计数与交换关系的估计器，匹配动作训练预算，在 T7、T8 逐步检查身份对应和转移顺序。</li>
+<li><strong>计数是视觉预测的边界测试。</strong> 第三次和第七次放回后的视觉目标相近。若教师表征也分不出两者，预测误差降低仍可能伴随错误停手。下一步可以固定写入器、数据和动作损失，只开关 JEPA 监督，分别报告正确停止、少做和多做的比例。</li>
+</ul>
+</div><div class="article-licensing box"><div class="licensing-title"><p>LIBERO-Mem | arxiv v4 2026.12.07 | Paper Reading</p><p><a href="https://fanchenlex.github.io/reandings/LIBERO-Mem/">https://fanchenlex.github.io/reandings/LIBERO-Mem/</a></p></div><div class="licensing-meta level is-mobile"><div class="level-left"><div class="level-item is-narrow"><div><h6>Author</h6><p>Wenzhuo Li</p></div></div><div class="level-item is-narrow"><div><h6>Posted on</h6><p>2026-12-17</p></div></div><div class="level-item is-narrow"><div><h6>Updated on</h6><p>2026-12-17</p></div></div><div class="level-item is-narrow"><div><h6>Licensed under</h6><p><a class="icons" rel="noopener" target="_blank" title="Creative Commons" href="https://creativecommons.org/"><i class="icon fab fa-creative-commons"></i></a><a class="icons" rel="noopener" target="_blank" title="Attribution" href="https://creativecommons.org/licenses/by/4.0/"><i class="icon fab fa-creative-commons-by"></i></a><a class="icons" rel="noopener" target="_blank" title="Noncommercial" href="https://creativecommons.org/licenses/by-nc/4.0/"><i class="icon fab fa-creative-commons-nc"></i></a></p></div></div></div></div></div><div class="article-tags is-size-7 mb-4"><span class="mr-2">#</span><a class="link-muted mr-2" rel="tag" href="/tags/paper-reading/">paper reading</a></div><div><div class="a2a_kit a2a_kit_size_32 a2a_default_style"><a class="a2a_dd" target="_blank" rel="noopener" href="https://www.addtoany.com/share"></a><a class="a2a_button_copy_link"></a><a class="a2a_button_google_translate"></a><a class="a2a_button_wechat"></a><a class="a2a_button_qzone"></a><a class="a2a_button_email"></a><a class="a2a_button_x"></a><a class="a2a_button_twitter"></a><a class="a2a_button_print"></a></div><script async src="https://static.addtoany.com/menu/page.js"></script></div></article></div><div class="card"><div class="card-content"><h3 class="menu-label has-text-centered">Like this article? Support the author with</h3><div class="buttons is-centered"><a class="button donate" data-type="alipay"><span class="icon is-small"><i class="fab fa-alipay"></i></span><span>Alipay</span><span class="qrcode"><img src="/img/Alipay.JPG" alt="Alipay"></span></a><a class="button donate" data-type="wechat"><span class="icon is-small"><i class="fab fa-weixin"></i></span><span>Wechat</span><span class="qrcode"><img src="/img/wechatpay.png" alt="Wechat"></span></a></div></div></div><nav class="post-navigation mt-4 level is-mobile"><div class="level-start"><a class="article-nav-prev level level-item link-muted" href="/reandings/Mem-TTT/"><i class="level-item fas fa-chevron-left"></i><span class="level-item">Mem-TTT | arxiv v2 2026.11.30 | Paper Reading</span></a></div><div class="level-end"><a class="article-nav-next level level-item link-muted" href="/reandings/RMR-VLA/"><span class="level-item">RMR-VLA | arxiv 2026.11.23 | Paper Reading</span><i class="level-item fas fa-chevron-right"></i></a></div></nav></div><div class="column column-left is-4-tablet is-4-desktop is-3-widescreen  order-1 is-sticky"><div class="card widget" data-type="profile"><div class="card-content"><nav class="level"><div class="level-item has-text-centered flex-shrink-1"><div><figure class="image is-128x128 mx-auto mb-2"><img class="avatar" src="/img/profile%20ai.png" alt="Wenzhuo Li"></figure><p class="title is-size-4 is-block" style="line-height:inherit;">Wenzhuo Li</p><p class="is-size-6 is-block">Embodied AI</p><p class="is-size-6 is-flex justify-content-center"><i class="fas fa-map-marker-alt mr-1"></i><span>PALM Lab, Nanjing, China</span></p></div></div></nav><nav class="level is-mobile"><div class="level-item has-text-centered is-marginless"><div><p class="heading">Posts</p><a href="/archives/"><p class="title">88</p></a></div></div><div class="level-item has-text-centered is-marginless"><div><p class="heading">Categories</p><a href="/categories/"><p class="title">7</p></a></div></div><div class="level-item has-text-centered is-marginless"><div><p class="heading">Tags</p><a href="/tags/"><p class="title">14</p></a></div></div></nav><div class="level"><a class="level-item button is-primary is-rounded is-flex is-align-items-center" href="https://github.com/fanchenlex" target="_blank" rel="me noopener"><span class="icon is-small mr-1"><i class="fab fa-github"></i></span><span>Follow</span></a></div><div class="level is-mobile is-multiline"><a class="level-item button is-transparent is-marginless" target="_blank" rel="me noopener" title="WeChat" href="https://fanchenlex.github.io/img/WeChat.jpg" style="display:flex;alignItems:center;padding:0.5rem;"><img src="/img/WeChat_icon.png" alt="WeChat" style="width:2.5rem;height:2.5rem;objectFit:contain;borderRadius:50%;backgroundColor:rgba(255, 255, 255, 0.1);padding:0.5rem;"></a><a class="level-item button is-transparent is-marginless" target="_blank" rel="me noopener" title="QQ" href="https://fanchenlex.github.io/img/qq.jpg" style="display:flex;alignItems:center;padding:0.5rem;"><img src="/img/QQ_icon.png" alt="QQ" style="width:2.5rem;height:2.5rem;objectFit:contain;borderRadius:50%;backgroundColor:rgba(255, 255, 255, 0.1);padding:0.5rem;"></a><a class="level-item button is-transparent is-marginless" target="_blank" rel="me noopener" title="Google Scholar" href="https://scholar.google.com/citations?user=fyi3WJsAAAAJ&amp;hl=zh-CN" style="display:flex;alignItems:center;padding:0.5rem;"><img src="/img/Google_Scholar_logo.png" alt="Google Scholar" style="width:2.5rem;height:2.5rem;objectFit:contain;borderRadius:50%;backgroundColor:rgba(255, 255, 255, 0.1);padding:0.5rem;"></a><a class="level-item button is-transparent is-marginless" target="_blank" rel="me noopener" title="WeeklyLog" href="https://fanchenlex.github.io/pdf/WeeklyLog2026.pdf" style="display:flex;alignItems:center;padding:0.5rem;"><img src="/img/WeeklyLog.png" alt="WeeklyLog" style="width:2.5rem;height:2.5rem;objectFit:contain;borderRadius:50%;backgroundColor:rgba(255, 255, 255, 0.1);padding:0.5rem;"></a><a class="level-item button is-transparent is-marginless" target="_blank" rel="me noopener" title="RSS" href="/atom.xml" style="display:flex;alignItems:center;padding:0.5rem;"><img src="/img/RSS.gif" alt="RSS" style="width:2.5rem;height:2.5rem;objectFit:contain;borderRadius:50%;backgroundColor:rgba(255, 255, 255, 0.1);padding:0.5rem;"></a></div></div><style>
+				.widget[data-type=&quot;profile&quot;] .level-item.button img {
+					transition: all 0.3s ease;
+					opacity: 0.8;
+				}
+				
+				.widget[data-type=&quot;profile&quot;] .level-item.button:hover img {
+					opacity: 1;
+					transform: scale(1.1);
+					background-color: rgba(255, 255, 255, 0.2);
+				}
+				
+				.widget[data-type=&quot;profile&quot;] .level-item.button:hover i {
+					transform: scale(1.1);
+				}
+			</style></div><!--!--><div class="card widget"><div class="card-content"><h3 class="menu-label"><i class="fas fa-bullhorn" style="margin-right: 6px;"></i>ANNOUNCEMENT</h3><div class="announcement"><ul class="menu-list"><li><i class="fas fa-megaphone" style="color: #3498db; margin-right: 6px;"></i><a class="announcement-link" href="/publications/StateMem/">[2026-09-22] Published my first paper on arXiv! 🎉</a></li><li><i class="fas fa-megaphone" style="color: #3498db; margin-right: 6px;"></i><a class="announcement-link" href="/diary/quanzhouxiamen/">[2026-02-15] Had a special New Year in Hokkien.</a></li><li><i class="fas fa-megaphone" style="color: #3498db; margin-right: 6px;"></i><a class="announcement-link" href="/diary/southeast_letter/">[2025-07-02] Unboxing the Southeast University Graduate Admission Letter.</a></li><li><i class="fas fa-megaphone" style="color: #3498db; margin-right: 6px;"></i><a class="announcement-link" href="/diary/japan_Kansai/">[2025-07-01] Completed graduation trip with my mom —— Kansai, Japan.</a></li><li><i class="fas fa-megaphone" style="color: #3498db; margin-right: 6px;"></i><a class="announcement-link" href="/diary/xidian_memories/">[2025-06-20] Graduating from Xidian University.</a></li></ul></div><div style="margin-top: 10px; text-align: center;"><a href="/announcement/">View All Announcements &gt;&gt;</a></div></div></div><div class="card widget" data-type="categories"><div class="card-content"><div class="menu"><h3 class="menu-label">Categories</h3><ul class="menu-list"><li><a class="level is-mobile" href="/categories/Awards/"><span class="level-start"><span class="level-item">Awards</span></span><span class="level-end"><span class="level-item tag">8</span></span></a></li><li><a class="level is-mobile" href="/categories/blogs/"><span class="level-start"><span class="level-item">blogs</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/categories/courses/"><span class="level-start"><span class="level-item">courses</span></span><span class="level-end"><span class="level-item tag">3</span></span></a></li><li><a class="level is-mobile" href="/categories/diary/"><span class="level-start"><span class="level-item">diary</span></span><span class="level-end"><span class="level-item tag">10</span></span></a></li><li><a class="level is-mobile" href="/categories/projects/"><span class="level-start"><span class="level-item">projects</span></span><span class="level-end"><span class="level-item tag">4</span></span></a></li><li><a class="level is-mobile" href="/categories/publications/"><span class="level-start"><span class="level-item">publications</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/categories/readings/"><span class="level-start"><span class="level-item">readings</span></span><span class="level-end"><span class="level-item tag">60</span></span></a></li></ul></div></div></div><div class="card widget" data-type="archives"><div class="card-content"><div class="menu"><h3 class="menu-label">Archives</h3><ul class="menu-list"><li><a class="level is-mobile" href="/archives/2026/12/"><span class="level-start"><span class="level-item">December 2026</span></span><span class="level-end"><span class="level-item tag">5</span></span></a></li><li><a class="level is-mobile" href="/archives/2026/11/"><span class="level-start"><span class="level-item">November 2026</span></span><span class="level-end"><span class="level-item tag">6</span></span></a></li><li><a class="level is-mobile" href="/archives/2026/10/"><span class="level-start"><span class="level-item">October 2026</span></span><span class="level-end"><span class="level-item tag">6</span></span></a></li><li><a class="level is-mobile" href="/archives/2026/09/"><span class="level-start"><span class="level-item">September 2026</span></span><span class="level-end"><span class="level-item tag">5</span></span></a></li><li><a class="level is-mobile" href="/archives/2026/08/"><span class="level-start"><span class="level-item">August 2026</span></span><span class="level-end"><span class="level-item tag">4</span></span></a></li><li><a class="level is-mobile" href="/archives/2026/07/"><span class="level-start"><span class="level-item">July 2026</span></span><span class="level-end"><span class="level-item tag">4</span></span></a></li><li><a class="level is-mobile" href="/archives/2026/06/"><span class="level-start"><span class="level-item">June 2026</span></span><span class="level-end"><span class="level-item tag">3</span></span></a></li><li><a class="level is-mobile" href="/archives/2026/05/"><span class="level-start"><span class="level-item">May 2026</span></span><span class="level-end"><span class="level-item tag">4</span></span></a></li><li><a class="level is-mobile" href="/archives/2026/04/"><span class="level-start"><span class="level-item">April 2026</span></span><span class="level-end"><span class="level-item tag">4</span></span></a></li><li><a class="level is-mobile" href="/archives/2026/03/"><span class="level-start"><span class="level-item">March 2026</span></span><span class="level-end"><span class="level-item tag">7</span></span></a></li><li><a class="level is-mobile" href="/archives/2026/02/"><span class="level-start"><span class="level-item">February 2026</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/archives/2026/01/"><span class="level-start"><span class="level-item">January 2026</span></span><span class="level-end"><span class="level-item tag">4</span></span></a></li><li><a class="level is-mobile" href="/archives/2025/11/"><span class="level-start"><span class="level-item">November 2025</span></span><span class="level-end"><span class="level-item tag">15</span></span></a></li><li><a class="level is-mobile" href="/archives/2025/10/"><span class="level-start"><span class="level-item">October 2025</span></span><span class="level-end"><span class="level-item tag">3</span></span></a></li><li><a class="level is-mobile" href="/archives/2025/09/"><span class="level-start"><span class="level-item">September 2025</span></span><span class="level-end"><span class="level-item tag">10</span></span></a></li><li><a class="level is-mobile" href="/archives/2025/07/"><span class="level-start"><span class="level-item">July 2025</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/archives/2025/06/"><span class="level-start"><span class="level-item">June 2025</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/archives/2023/11/"><span class="level-start"><span class="level-item">November 2023</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/archives/2023/06/"><span class="level-start"><span class="level-item">June 2023</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li></ul></div></div></div><div class="column-right-shadow is-hidden-widescreen is-sticky"></div></div><div class="column column-right is-4-tablet is-4-desktop is-3-widescreen is-hidden-touch is-hidden-desktop-only order-3 is-sticky"><div class="card widget"><div class="card-content"><h3 class="menu-label">Recents</h3><div class="recent-posts"><div class="media" style="display:flex;align-items:flex-start;margin-bottom:15px;"><div class="media-left" style="margin-right:10px;"><p class="image is-64x64"><img src="/img/Mem-TTT.png" alt="thumbnail" style="object-fit:cover;"></p></div><div class="media-content"><p style="color: #888; font-size: 0.85em; margin:0;">2026-12-17</p><p style="margin:0;"><a class="recent-title-link" href="/reandings/Mem-TTT/">Mem-TTT | arxiv v2 2026.11.30 | Paper Reading</a></p><p style="margin:0;"><a class="recent-category-link" href="/categories/readings/">readings</a></p></div></div><div class="media" style="display:flex;align-items:flex-start;margin-bottom:15px;"><div class="media-left" style="margin-right:10px;"><p class="image is-64x64"><img src="/img/LIBERO-Mem.png" alt="thumbnail" style="object-fit:cover;"></p></div><div class="media-content"><p style="color: #888; font-size: 0.85em; margin:0;">2026-12-17</p><p style="margin:0;"><a class="recent-title-link" href="/reandings/LIBERO-Mem/">LIBERO-Mem | arxiv v4 2026.12.07 | Paper Reading</a></p><p style="margin:0;"><a class="recent-category-link" href="/categories/readings/">readings</a></p></div></div><div class="media" style="display:flex;align-items:flex-start;margin-bottom:15px;"><div class="media-left" style="margin-right:10px;"><p class="image is-64x64"><img src="/img/RMR-VLA.png" alt="thumbnail" style="object-fit:cover;"></p></div><div class="media-content"><p style="color: #888; font-size: 0.85em; margin:0;">2026-12-12</p><p style="margin:0;"><a class="recent-title-link" href="/reandings/RMR-VLA/">RMR-VLA | arxiv 2026.11.23 | Paper Reading</a></p><p style="margin:0;"><a class="recent-category-link" href="/categories/readings/">readings</a></p></div></div><div class="media" style="display:flex;align-items:flex-start;margin-bottom:15px;"><div class="media-left" style="margin-right:10px;"><p class="image is-64x64"><img src="/img/MemT-1.0.png" alt="thumbnail" style="object-fit:cover;"></p></div><div class="media-content"><p style="color: #888; font-size: 0.85em; margin:0;">2026-12-07</p><p style="margin:0;"><a class="recent-title-link" href="/reandings/MemT-1.0/">MemT-1.0 | arxiv v4 2026.11.20 | Paper Reading</a></p><p style="margin:0;"><a class="recent-category-link" href="/categories/readings/">readings</a></p></div></div><div class="media" style="display:flex;align-items:flex-start;margin-bottom:15px;"><div class="media-left" style="margin-right:10px;"><p class="image is-64x64"><img src="/img/MomentMem.png" alt="thumbnail" style="object-fit:cover;"></p></div><div class="media-content"><p style="color: #888; font-size: 0.85em; margin:0;">2026-12-03</p><p style="margin:0;"><a class="recent-title-link" href="/reandings/MomentMem/">MomentMem | arxiv 2026.11.19 | Paper Reading</a></p><p style="margin:0;"><a class="recent-category-link" href="/categories/readings/">readings</a></p></div></div></div></div></div><div class="card widget" data-type="tags"><div class="card-content"><div class="menu"><h3 class="menu-label">Tags</h3><div class="field is-grouped is-grouped-multiline"><div class="control"><a class="tags has-addons" href="/tags/Academic-Writing/"><span class="tag">Academic Writing</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/tags/International-Communication/"><span class="tag">International Communication</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/tags/Technical-Communication/"><span class="tag">Technical Communication</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/tags/addmission-letter/"><span class="tag">addmission letter</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/tags/concert/"><span class="tag">concert</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/tags/grades/"><span class="tag">grades</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/tags/graduation/"><span class="tag">graduation</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/tags/hand-gesture/"><span class="tag">hand gesture</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/tags/opening-ceremony/"><span class="tag">opening ceremony</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/tags/paper/"><span class="tag">paper</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/tags/paper-reading/"><span class="tag">paper reading</span><span class="tag">58</span></a></div><div class="control"><a class="tags has-addons" href="/tags/reading-group/"><span class="tag">reading group</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/tags/study-notes/"><span class="tag">study notes</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/tags/travel/"><span class="tag">travel</span><span class="tag">4</span></a></div></div></div></div></div></div></div></div></section><footer class="footer"><div class="container"><div class="level"><div class="level-start"><a class="footer-logo is-block mb-2" href="/"><img src="/img/logo.png" alt="Zhuo&#039;s Blog" height="28"></a><p class="is-size-7"><span>&copy; 2026 Wenzhuo Li</span>  Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> &amp; <a href="https://github.com/ppoffice/hexo-theme-icarus" target="_blank" rel="noopener">Icarus</a><br><span id="busuanzi_container_site_uv">Visited by <span id="busuanzi_value_site_uv">0</span> users</span></p><div class="footer-donate" style="marginTop:1.5em;"><p class="is-size-7 has-text-centered has-text-weight-bold">如果你喜欢本站内容，可以请我喝杯咖啡 ☕</p><div class="donate-icons" style="display:flex;gap:1rem;marginTop:1em;"><div class="donate-icon-item" style="position:relative;"><a title="alipay"><i class="fab fa-alipay" style="fontSize:1.5rem;cursor:pointer;"></i></a><div class="donate-qrcode" style="position:absolute;bottom:150%;left:50%;transform:translateX(-50%);background:#fff;padding:8px;border:1px solid #ddd;boxShadow:0 2px 6px rgba(0,0,0,0.15);zIndex:100;"><img src="/img/Alipay.JPG" alt="alipay 收款码" style="width:240px;height:auto;display:block;"><div class="has-text-centered is-size-7" style="marginTop:0.5em;">ALIPAY</div></div></div><div class="donate-icon-item" style="position:relative;"><a title="wechat"><i class="fab fa-weixin" style="fontSize:1.5rem;cursor:pointer;"></i></a><div class="donate-qrcode" style="position:absolute;bottom:150%;left:50%;transform:translateX(-50%);background:#fff;padding:8px;border:1px solid #ddd;boxShadow:0 2px 6px rgba(0,0,0,0.15);zIndex:100;"><img src="/img/wechatpay.png" alt="wechat 收款码" style="width:240px;height:auto;display:block;"><div class="has-text-centered is-size-7" style="marginTop:0.5em;">WECHAT</div></div></div></div></div></div><div class="level-end"><div class="field has-addons"><p class="control"><a class="button is-transparent is-large" target="_blank" rel="noopener" title="Bilibili" href="https://space.bilibili.com/1613486248?spm_id_from=333.1007.0.0" style="padding:0.5rem;width:3rem;height:3rem;display:flex;justifyContent:center;alignItems:center;"><img src="/img/Bilibili.svg" alt="Bilibili" style="maxWidth:100%;maxHeight:100%;objectFit:contain;"></a></p><p class="control"><a class="button is-transparent is-large" target="_blank" rel="noopener" title="CSDN" href="https://blog.csdn.net/bjddmzdz?type=blog" style="padding:0.5rem;width:3rem;height:3rem;display:flex;justifyContent:center;alignItems:center;"><img src="/img/csdn.png" alt="CSDN" style="maxWidth:100%;maxHeight:100%;objectFit:contain;"></a></p><p class="control"><a class="button is-transparent is-large" target="_blank" rel="noopener" title="Rednote" href="https://www.xiaohongshu.com/user/profile/611202a5000000000101c50e" style="padding:0.5rem;width:3rem;height:3rem;display:flex;justifyContent:center;alignItems:center;"><img src="/img/Rednote.png" alt="Rednote" style="maxWidth:100%;maxHeight:100%;objectFit:contain;"></a></p><p class="control"><a class="button is-transparent is-large" target="_blank" rel="noopener" title="Notion" href="https://ruby-uranium-845.notion.site/Research-Paper-Planner-201dc477df6b804ba4bad373196d5f03" style="padding:0.5rem;width:3rem;height:3rem;display:flex;justifyContent:center;alignItems:center;"><img src="/img/Notion.png" alt="Notion" style="maxWidth:100%;maxHeight:100%;objectFit:contain;"></a></p></div></div></div></div></footer><script src="https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/moment@2.22.2/min/moment-with-locales.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js" defer></script><script>moment.locale("en");</script><script>var IcarusThemeSettings = {
+            article: {
+                highlight: {
+                    clipboard: true,
+                    fold: 'unfolded'
+                }
+            }
+        };</script><script data-pjax src="/js/column.js"></script><script src="/js/animation.js"></script><a id="back-to-top" title="Back to top" href="javascript:;"><i class="fas fa-chevron-up"></i></a><script data-pjax src="/js/back_to_top.js" defer></script><!--!--><!--!--><!--!--><!--!--><script src="https://cdn.jsdelivr.net/npm/cookieconsent@3.1.1/build/cookieconsent.min.js" defer></script><script>window.addEventListener("load", () => {
+      window.cookieconsent.initialise({
+        type: "info",
+        theme: "edgeless",
+        static: false,
+        position: "bottom-left",
+        content: {
+          message: "This website uses cookies to improve your experience.",
+          dismiss: "Got it!",
+          allow: "Allow cookies",
+          deny: "Decline",
+          link: "Learn more",
+          policy: "Cookie Policy",
+          href: "https://www.cookiesandyou.com/",
+        },
+        palette: {
+          popup: {
+            background: "#edeff5",
+            text: "#838391"
+          },
+          button: {
+            background: "#4b81e8"
+          },
+        },
+      });
+    });</script><script src="https://cdn.jsdelivr.net/npm/lightgallery@1.10.0/dist/js/lightgallery.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/justifiedGallery@3.8.1/dist/js/jquery.justifiedGallery.min.js" defer></script><script>window.addEventListener("load", () => {
+            if (typeof $.fn.lightGallery === 'function') {
+                $('.article').lightGallery({ selector: '.gallery-item' });
+            }
+            if (typeof $.fn.justifiedGallery === 'function') {
+                if ($('.justified-gallery > p > .gallery-item').length) {
+                    $('.justified-gallery > p > .gallery-item').unwrap();
+                }
+                $('.justified-gallery').justifiedGallery();
+            }
+        });</script><!--!--><!--!--><script type="text/javascript" id="MathJax-script" async>MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      },
+      svg: {
+        fontCache: 'global'
+      },
+      chtml: {
+        matchFontHeight: false
+      }
+    };</script><script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js"></script><script src="/js/pjax.js"></script><!--!--><!--!--><!--!--><script data-pjax src="/js/main.js" defer></script><script src="/js/night.js" defer></script><div class="searchbox"><div class="searchbox-container"><div class="searchbox-header"><div class="searchbox-input-container"><input class="searchbox-input" type="text" placeholder="Type something..."></div><a class="searchbox-close" href="javascript:;">×</a></div><div class="searchbox-body"></div></div></div><script data-pjax src="/js/insight.js" defer></script><script data-pjax>document.addEventListener('DOMContentLoaded', function () {
+            loadInsight({"contentUrl":"/content.json"}, {"hint":"Type something...","untitled":"(Untitled)","posts":"Posts","pages":"Pages","categories":"Categories","tags":"Tags"});
+        });</script><script type="text/javascript" src="/js/universe.js"></script></body></html>
